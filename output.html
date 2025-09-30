@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Information</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container output-container">
+        <h1>Registration Successful! ✅</h1>
+        <p>Here are the details you submitted:</p>
+
+        <div class="output-photo">
+             <img id="outputPhoto" src="" alt="User Photo">
+        </div>
+       
+        <div class="output-section">
+            <h3>Personal Details</h3>
+            <p><strong>Full Name:</strong> <span id="outputFullName"></span></p>
+            <p><strong>Date of Birth:</strong> <span id="outputDob"></span></p>
+            <p><strong>Birth Location:</strong> <span id="outputBirthLocation"></span></p>
+            <p><strong>Sex/Gender:</strong> <span id="outputGender"></span></p>
+            <p><strong>Civil Status:</strong> <span id="outputCivilStatus"></span></p>
+            <p><strong>Nationality:</strong> <span id="outputNationality"></span></p>
+            <p><strong>Religion:</strong> <span id="outputReligion"></span></p>
+        </div>
+        
+        <div class="output-section">
+            <h3>Contact Information</h3>
+            <p><strong>Contact Number:</strong> <span id="outputContactNumber"></span></p>
+            <p><strong>Email Address:</strong> <span id="outputEmail"></span></p>
+            <p><strong>Home Address:</strong> <span id="outputHomeAddress"></span></p>
+        </div>
+
+        <div class="output-section">
+            <h3>Emergency Contact</h3>
+            <p><strong>Name:</strong> <span id="outputEmergencyName"></span></p>
+            <p><strong>Relationship:</strong> <span id="outputEmergencyRelationship"></span></p>
+            <p><strong>Contact Number:</strong> <span id="outputEmergencyNumber"></span></p>
+        </div>
+
+        <div class="output-section">
+            <h3>Account Details</h3>
+            <p><strong>Username:</strong> <span id="outputUsername"></span></p>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const userDetails = JSON.parse(localStorage.getItem('userDetails'));
+
+            if (userDetails) {
+                document.getElementById('outputPhoto').src = userDetails.photo || 'placeholder.png';
+                document.getElementById('outputFullName').textContent = userDetails.fullName;
+                document.getElementById('outputDob').textContent = userDetails.dob;
+                document.getElementById('outputBirthLocation').textContent = userDetails.birthLocation;
+                document.getElementById('outputGender').textContent = userDetails.gender;
+                document.getElementById('outputCivilStatus').textContent = userDetails.civilStatus;
+                document.getElementById('outputNationality').textContent = userDetails.nationality;
+                document.getElementById('outputReligion').textContent = userDetails.religion;
+                document.getElementById('outputContactNumber').textContent = userDetails.contactNumber;
+                document.getElementById('outputEmail').textContent = userDetails.email;
+                document.getElementById('outputHomeAddress').textContent = userDetails.homeAddress;
+                document.getElementById('outputEmergencyName').textContent = userDetails.emergencyName;
+                document.getElementById('outputEmergencyRelationship').textContent = userDetails.emergencyRelationship;
+                document.getElementById('outputEmergencyNumber').textContent = userDetails.emergencyNumber;
+                document.getElementById('outputUsername').textContent = userDetails.username;
+                
+                localStorage.removeItem('userDetails');
+            } else {
+                document.querySelector('.container').innerHTML = '<h1>No data found.</h1><p>Please <a href="form.html">go back</a> and fill out the form.</p>';
+            }
+        };
+    </script>
+</body>
+</html>

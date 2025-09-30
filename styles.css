@@ -1,0 +1,170 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Orange-brown gradient background */
+    background: linear-gradient(135deg, #f5a623, #d2691e); 
+    background-attachment: fixed; /* Makes the gradient stay in place on scroll */
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px; /* Widened the container for two columns */
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #ffecd1; /* Light orange background for the form box */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+}
+
+h1 {
+    text-align: center;
+    color: #e67e22; 
+    margin-bottom: 25px;
+    font-weight: bold; 
+}
+
+/* Grid layout for the form */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Creates two equal-width columns */
+    gap: 25px; /* Adds space between the columns */
+}
+
+/* Style for the columns themselves */
+.form-column {
+    display: flex;
+    flex-direction: column;
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-weight: bold;
+    color: #d35400; 
+    padding: 0 10px;
+    font-size: 1.1em; 
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold; 
+}
+
+input[type="text"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s, box-shadow 0.3s; 
+}
+
+input[type="text"]:hover,
+input[type="date"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+select:hover,
+textarea:hover {
+    border-color: #f39c12; 
+    box-shadow: 0 0 8px rgba(243, 156, 18, 0.5); 
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #f39c12;
+    box-shadow: 0 0 8px rgba(243, 156, 18, 0.5);
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+.radio-label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal; 
+}
+
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #f39c12; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #e67e22; 
+}
+
+.full-width-btn {
+    grid-column: 1 / -1; 
+}
+
+
+/* ## UPDATED Styles for Output Page ## */
+.output-container {
+    text-align: center; /* --- Centers all text in the output box --- */
+    line-height: 1.8;
+    max-width: 800px; /* Narrows the output container for better readability */
+}
+
+.output-photo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.output-photo img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 50%;
+    border: 4px solid #f39c12; 
+}
+
+.output-section {
+    margin-bottom: 30px; /* Increased space between sections */
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.output-section:last-child {
+    border-bottom: none;
+}
+
+/* --- NEW Highlight style for category titles --- */
+.output-section h3 {
+    display: inline-block; /* Allows background to wrap tightly */
+    background-color: #e67e22; /* Orange accent background */
+    color: #fff; /* White text for contrast */
+    padding: 5px 20px; /* Adds space inside the highlight */
+    border-radius: 20px; /* Creates a pill shape */
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.output-section p {
+    margin: 5px 0;
+}
